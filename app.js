@@ -732,6 +732,7 @@ const bkrel=async()=>{if(bgoing)return;const m=$('bkm');bksure=0;BK.at=0;bksave(
  const all=bkcnt(),t0=Date.now();let err=null,sent=0,going=false;const say=()=>{m.textContent='Выкладываю: '+sent+' из '+all};say();
  try{bkfix();m.textContent='Проверяю канал...';await bcheck();let first=!BP.sil;BK.u.sort((a,b)=>(a.k==b.k?0:(a.k=='s')==(BP.src=='start')?-1:1)||Math.min(...a.i)-Math.min(...b.i));
   while(BK.u.length){if(bstop)throw{stop:1};let n=1,I=[...BK.u[0].i].sort((a,b)=>a-b);if(!first)while(n<BK.u.length&&BK.u[n].k==BK.u[0].k&&I.length+BK.u[n].i.length<=100&&Math.max(...I)<Math.min(...BK.u[n].i))I.push(...[...BK.u[n++].i].sort((a,b)=>a-b));
+   if(first&&BK.u[0].k=='t'&&I.length>1){going=true;await tg('copyMessages',{chat_id:BP.ch,from_chat_id:BK.ch,message_ids:JSON.stringify([I[0]])});going=false;first=false;BK.u[0].i=I.slice(1);bksave();continue}
    going=true;await tg('copyMessages',{chat_id:BP.ch,from_chat_id:BK.ch,message_ids:JSON.stringify(I),...(first?{}:{disable_notification:'true'})});going=false;first=false;sent+=BK.u.splice(0,n).reduce((a,x)=>a+x.n,0);bksave();say();if(BK.u.length)await slp(bgap)}
   await bfinal()}catch(e){err=e}
  bgoing=false;try{lock&&lock.release()}catch{}bul();m.textContent=!err?'Готово! Вылетело: '+bcount(all)+' за '+Math.max(1,Math.round((Date.now()-t0)/1000))+' с.':(err.own?err.d:terr(err))+' Выложено '+sent+' из '+all+', остальное ждёт в корзине.'+(err.net&&going?' Глянь в канале, что вышло последним: этот кусок мог дойти.':'')};
