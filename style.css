@@ -63,7 +63,7 @@ main{display:grid;gap:0 28px;grid-template-columns:minmax(0,1fr)}
 #tabs button[aria-selected=true]{background:var(--acc);color:var(--on);font-weight:700}
 #right>.box{margin-top:16px}#right>[hidden]{display:none}
 .bi{display:grid;grid-template-columns:92px minmax(0,1fr);gap:2px 12px;padding:10px 0;border-bottom:1px dashed var(--dim)}.bi canvas{width:92px;display:block;grid-row:span 2}.bi input{width:100%;height:40px;font-size:16px;border-bottom:1px dashed var(--dim)}.bi .row{align-content:start}.bi .b{padding:0 .3ch}[data-style=plain] .bi .b{padding:0 10px}
-#btok,#bch{border-bottom:1px dashed var(--dim);height:44px;width:100%;font-size:16px}
+#btok,#bch,#bpw,#bln{border-bottom:1px dashed var(--dim);height:44px;width:100%;font-size:16px}
 #name,#txt,#code,#chan,#wl{border-bottom:1px dashed var(--dim);height:44px;width:100%;font-size:16px}
 #dhead{display:flex;align-items:center;gap:1ch}#dn{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #hex{width:9ch;height:44px;font-size:16px;border-bottom:1px dashed var(--dim)}
