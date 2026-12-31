@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Темодел</title>
+<meta name="claude:search" content="Редактор тем для Telegram: Telegram Desktop, Android и iOS. Интерфейс и живое превью нарисованы символами в стиле ASCII, можно переключить на обычный дизайн. Палитра сайта тёмная кофейная, кремовая или чёрно-белая. Можно менять цвета, брать пресеты, собирать обои из символов или превращать фото в ASCII-арт, собирать темы по фото, делать пары, день и ночь, и картинки для поста в канал. Telegram theme maker, theme editor, генератор тем.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Onest:wght@400;600;800&display=swap">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f1611">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Темодел">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="stylesheet" href="style.css">
+</head><body>
+
+<header>
+<h1 aria-label="Темодел"><pre id="art" aria-hidden="true">#####  #####  #   #   ###    ###   #####   ####
+  #    #      ## ##  #   #   # #   #       #  #
+  #    ####   # # #  #   #   # #   ####    #  #
+  #    #      #   #  #   #  #####  #       #  #
+  #    #####  #   #   ###   #   #  #####  #   #</pre><span class="nm" aria-hidden="true">Темодел</span></h1>
+<button class="b" id="lookb" aria-expanded="false" aria-controls="look">вид</button>
+<div id="look">
+<div class="look"><span class="dim">Дизайн:</span><div class="row" id="lk"></div></div>
+<div class="look"><span class="dim">Цвет сайта:</span><div class="row" id="lp"></div></div>
+</div>
+</header>
+
+<main>
+<div id="left"><section class="box" id="view"><h2>Превью</h2>
+<div class="row one" id="plats"></div><div class="row one" id="sides"></div><div class="row one" id="screens"></div>
+<div id="scrw"><canvas id="scr" role="img" aria-label="Превью темы. Нажми на место, чтобы перекрасить его"></canvas></div>
+<div class="row one acts"><button class="b" id="undo" aria-label="Отменить">&lt;</button><button class="b" id="redo" aria-label="Вернуть">&gt;</button><button class="b" id="rnd">рандом</button><button class="b" id="zoom" aria-pressed="false">крупно</button></div>
+</section></div>
+<div id="right">
+<div id="tabs" role="tablist" aria-label="Разделы"></div>
+
+<section class="box" data-t="pre"><h2>Что собираем</h2>
+<div class="row" id="mode"></div><p class="dim" id="modeh" style="margin:6px 0 0"></p>
+<div class="row" id="pairb"><button class="b" id="mir">зеркальные цвета</button><button class="b" id="sam">одинаковые цвета</button></div>
+<div class="row" id="dnb"><button class="b" id="redn">подобрать вторую заново</button></div></section>
+<section class="box" data-t="pre"><h2>Быстрый старт</h2>
+<div class="row"><button class="b" id="today">тема дня</button><label class="file b"><span>открыть файл темы</span><input type="file" id="fimp" aria-label="Открыть файл темы .attheme, .tdesktop-theme или .tgios-theme"></label></div>
+<div id="imsg" role="status" class="dim">Чужую тему можно открыть, перекрасить и скачать для всех платформ.</div></section>
+<section class="box" data-t="pre"><h2>Готовые темы</h2><div id="pre"></div></section>
+<section class="box" data-t="pre"><h2>Мои темы</h2>
+<div class="row"><button class="b" id="save">сохранить текущую</button></div>
+<div id="mine"></div>
+<label for="code" class="dim">Код темы: скопируй другу или вставь чужой</label>
+<input id="code" spellcheck="false" autocomplete="off">
+<div class="row"><button class="b" id="copy">копировать</button><button class="b" id="load">применить код</button></div>
+</section>
+
+<section class="box" data-t="col"><h2>Цвета</h2>
+<div id="cols"></div>
+<div id="dhead"><span id="dn"></span><input id="hex" aria-label="Цвет в HEX" maxlength="7" spellcheck="false" autocomplete="off"></div>
+<div id="sls"></div><div class="sws" id="sw1"></div>
+<div class="row" style="margin-top:8px"><button class="b" id="gen">всё из акцента</button><button class="b" id="fix">починить читаемость</button></div>
+<div id="con" style="margin-top:8px"></div>
+</section>
+
+<section class="box" data-t="img"><h2>Тема из фото</h2>
+<label class="file b big"><span id="fl">загрузить фото</span><input type="file" id="f1" accept="image/*" aria-label="Загрузить фото"></label>
+<p class="dim" id="phh" style="margin-top:10px">Фото станет обоями, цвета подберутся сами. На ПК можно просто перетащить картинку сюда или вставить через Ctrl+V.</p>
+<div id="pho" hidden>
+<h3 id="croph">Подгони фото</h3>
+<div class="row" id="cropk"></div>
+<canvas id="crop" tabindex="0" role="img" aria-label="Кадр обоев. Двигай пальцем или мышкой, масштаб щипком или колёсиком, с клавиатуры стрелки, плюс и минус"></canvas>
+<div class="sl"><span>Масштаб    </span><pre id="vzm" aria-hidden="true"></pre><input type="range" id="rzm" class="r" min="0" max="100" aria-label="Масштаб фото"></div>
+<div class="sl"><span>Размытие   </span><pre id="vbl" aria-hidden="true"></pre><input type="range" id="rbl" class="r" min="0" max="100" aria-label="Размытие фото"></div>
+<div class="sl"><span>Затемнение </span><pre id="vdim" aria-hidden="true"></pre><input type="range" id="rdim" class="r" min="0" max="90" aria-label="Затемнение фото"></div>
+<div class="row"><button class="b" id="crot">повернуть</button><button class="b" id="cflip">отразить</button><button class="b" id="cfill">заполнить</button><button class="b" id="cfit">целиком</button></div>
+<h3>Собрать тему</h3><div class="row" id="auto"></div>
+<h3>Цвета с фото</h3><p class="dim" id="who"></p><div class="sws" id="sw2"></div>
+</div></section>
+
+<section class="box" data-t="wal"><h2>Обои</h2>
+<div class="row" id="pats"></div>
+<label for="txt" class="dim">Текст, ник или смайл для обоев:</label>
+<input id="txt" maxlength="24" autocomplete="off" placeholder="(^_^)/"></section>
+<section class="box" data-t="wal"><h2>Прозрачность</h2>
+<div class="sl"><span>Сообщения  </span><pre id="va" aria-hidden="true"></pre><input type="range" id="ra" class="r" min="0" max="90" aria-label="Прозрачность фона сообщений"></div></section>
+
+<section class="box" data-t="dl"><h2>Скачать тему</h2>
+<label for="name" class="dim">Название:</label><input id="name" maxlength="30" autocomplete="off">
+<div class="row" style="margin-top:10px" id="dl"></div><div id="msg" role="status"></div><div id="iw"><h3>Обои сразу в теме для iPhone</h3>
+<p>Картинку внутрь темы iOS не положить, зато можно ссылку на обои.</p>
+<p>1. Сохрани обои в «Фото» и поставь их в Telegram: Настройки, Оформление, обои для чатов.<br>2. Там же открой эти обои ещё раз, нажми «Поделиться» и скопируй ссылку t.me/bg.<br>3. Вставь её сюда и скачай тему для iOS.</p>
+<div class="row"><button class="b" id="iwd">сохранить обои</button></div>
+<label for="wl" class="dim" id="wll">Ссылка на обои:</label>
+<input id="wl" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://t.me/bg/...">
+<div id="wlm" role="status" style="font-weight:700;min-height:20px"></div></div>
+<p class="dim" id="dln" style="margin:8px 0 0"></p><div id="how"></div></section>
+
+<section class="box" data-t="bul"><h2>Пачка тем</h2>
+<label class="file b big"><span>закинуть фото пачкой</span><input type="file" id="bf" accept="image/*" multiple aria-label="Выбрать много фото"></label>
+<h3>Платформы</h3><div class="row" id="bpl"></div>
+<h3>Стиль для новых фото</h3><div class="row" id="bst"></div>
+<div class="row" style="margin-top:8px"><button class="b" id="badd">добавить тему из редактора</button><button class="b" id="bclr">очистить</button></div>
+<p class="dim" id="binf" style="margin:8px 0 0"></p>
+</section>
+<section class="box" data-t="bul" id="bpost"><h2>Отправить</h2>
+<div id="bcl"><p class="dim">Постить прямо в канал можно только с твоего сайта. Здесь доступен архив.</p></div>
+<div id="btg"><button class="b big" id="bgo" style="min-height:64px">запостить всё в канал</button>
+<div class="row" style="margin-top:8px"><button class="b" id="btags" aria-pressed="true">хештеги</button><button class="b" id="bsil" aria-pressed="true">без звука</button><button class="b" id="bjpg" aria-pressed="true">обои для iOS</button></div></div>
+<div id="bbar" role="status" style="font-weight:700;color:var(--acc);margin-top:8px;overflow-wrap:anywhere"></div>
+<button class="b" id="bstop" hidden>остановить</button>
+<div class="row"><button class="b" id="bzip">скачать всё архивом</button></div>
+<details id="bset"><summary style="min-height:44px;padding-top:12px;cursor:pointer">Подключить канал</summary>
+<p>1. Открой @BotFather в Telegram, отправь /newbot и придумай имя. Он даст токен.<br>2. Добавь бота в админы своего канала. Из прав оставь только публикацию сообщений.<br>3. Вставь токен и канал сюда и нажми «проверить».</p>
+<label for="btok" class="dim">Токен бота:</label><input id="btok" type="password" autocomplete="off" spellcheck="false" placeholder="123456:ABC...">
+<label for="bch" class="dim">Канал:</label><input id="bch" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@channel">
+<div class="row"><button class="b" id="bchk">проверить</button><button class="b" id="bfor">забыть токен</button></div>
+<div id="bcm" role="status" style="font-weight:700;overflow-wrap:anywhere"></div>
+<p class="dim">Токен хранится только в этом браузере и уходит только в Telegram. Никому его не показывай: с ним можно писать от имени бота.</p></details></section>
+<section class="box" data-t="bul"><h2>Темы в пачке</h2><div id="blist"></div></section>
+
+<section class="box" data-t="pst"><h2>Пост для канала</h2>
+<div class="row" id="pk"></div>
+<div class="two" id="bat"><label><span class="dim">Первая</span><select id="ba"></select></label><label><span class="dim">Вторая</span><select id="bb"></select></label></div>
+<h3>Платформы и формат</h3><div class="row" id="pp"></div><div class="row" id="pf"></div>
+<label for="track" class="dim">Под какой трек, если тема музыкальная:</label>
+<input id="track" maxlength="60" autocomplete="off" placeholder="исполнитель, название">
+<label for="chan" class="dim">Твой канал, если нужен на картинке:</label>
+<input id="chan" maxlength="33" autocomplete="off" spellcheck="false" placeholder="@channel">
+<canvas id="post" role="img" aria-label="Картинка для поста с превью темы"></canvas>
+<div class="row"><button class="b" id="ppng">картинка PNG</button><button class="b" id="pzip">пост + файлы</button></div>
+<div id="pmsg" role="status"></div>
+<label for="cap" class="dim">Текст поста, можно править:</label><textarea id="cap"></textarea>
+<div class="row"><button class="b" id="pcopy">копировать текст</button></div>
+</section>
+</div>
+</main>
+
+<script src="app.js"></script>
+<script>if("serviceWorker"in navigator&&location.protocol=="https:")navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body></html>
+
