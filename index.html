@@ -28,15 +28,19 @@
 </div>
 </header>
 
+<div id="area" role="group" aria-label="Что делаем"></div>
 <main>
 <div id="left"><section class="box" id="view"><h2>Превью</h2>
 <div class="row one" id="plats"></div><div class="row one" id="sides"></div><div class="row one" id="screens"></div>
 <div id="scrw"><canvas id="scr" role="img" aria-label="Превью темы. Нажми на место, чтобы перекрасить его"></canvas></div>
-<div class="row one acts"><button class="b" id="undo" aria-label="Отменить">&lt;</button><button class="b" id="redo" aria-label="Вернуть">&gt;</button><button class="b" id="rnd">рандом</button><button class="b" id="zoom" aria-pressed="false">крупно</button></div>
+<div class="row one acts"><button class="b" id="undo" aria-label="Отменить">&lt;</button><button class="b" id="redo" aria-label="Вернуть">&gt;</button><button class="b" id="rnd">рандом</button><button class="b" id="zoom" aria-pressed="false">крупно</button><button class="b" id="bback" hidden>вернуть в пачку</button></div>
 </section></div>
 <div id="right">
 <div id="tabs" role="tablist" aria-label="Разделы"></div>
 
+<section class="box" data-t="pre" id="intro"><h2>Своя тема за минуту</h2>
+<p style="margin-bottom:6px">1. Возьми готовую тему или своё фото.<br>2. Поправь цвета, если хочешь: нажми на любое место превью.<br>3. Скачай и открой файл в Telegram.</p>
+<div class="row"><button class="b" id="i1">сделать из фото</button><button class="b" id="i2">скачать тему</button></div></section>
 <section class="box" data-t="pre"><h2>Что собираем</h2>
 <div class="row" id="mode"></div><p class="dim" id="modeh" style="margin:6px 0 0"></p>
 <div class="row" id="pairb"><button class="b" id="mir">зеркальные цвета</button><button class="b" id="sam">одинаковые цвета</button></div>
@@ -85,13 +89,13 @@
 
 <section class="box" data-t="dl"><h2>Скачать тему</h2>
 <label for="name" class="dim">Название:</label><input id="name" maxlength="30" autocomplete="off">
-<div class="row" style="margin-top:10px" id="dl"></div><div id="msg" role="status"></div><div id="iw"><h3>Обои сразу в теме для iPhone</h3>
+<div class="row" style="margin-top:10px" id="dl"></div><div id="msg" role="status"></div><details id="iw"><summary style="min-height:44px;padding-top:12px;cursor:pointer">Хочу делиться темой для iPhone вместе с обоями</summary>
 <p>Картинку внутрь темы iOS не положить, зато можно ссылку на обои.</p>
 <p>1. Сохрани обои в «Фото» и поставь их в Telegram: Настройки, Оформление, обои для чатов.<br>2. Там же открой эти обои ещё раз, нажми «Поделиться» и скопируй ссылку t.me/bg.<br>3. Вставь её сюда и скачай тему для iOS.</p>
 <div class="row"><button class="b" id="iwd">сохранить обои</button></div>
 <label for="wl" class="dim" id="wll">Ссылка на обои:</label>
 <input id="wl" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://t.me/bg/...">
-<div id="wlm" role="status" style="font-weight:700;min-height:20px"></div></div>
+<div id="wlm" role="status" style="font-weight:700;min-height:20px"></div></details>
 <p class="dim" id="dln" style="margin:8px 0 0"></p><div id="how"></div></section>
 
 <section class="box" data-t="bul"><h2>Пачка тем</h2>
@@ -102,7 +106,7 @@
 <p class="dim" id="binf" style="margin:8px 0 0"></p>
 </section>
 <section class="box" data-t="bul" id="bpost"><h2>Отправить</h2>
-<div id="bcl"><p class="dim">Постить прямо в канал можно только с твоего сайта. Здесь доступен архив.</p></div>
+<p class="dim" id="bneed" style="margin:0 0 8px"></p><div id="bcl"><p class="dim">Постить прямо в канал можно только с твоего сайта. Здесь доступен архив.</p></div>
 <div id="btg"><p class="dim" style="margin:0 0 10px">Каждая тема своим постом: картинка и сразу под ней её файлы.</p><button class="b big" id="bgo" style="min-height:64px">запостить всё в канал</button>
 <button class="b big" id="bbk" style="min-height:56px;margin-top:8px">в корзину, на потом</button>
 <div class="row" style="margin-top:8px"><button class="b" id="btags" aria-pressed="true">хештеги</button><button class="b" id="bsil" aria-pressed="false">совсем без звука</button></div>
@@ -111,7 +115,9 @@
 <div id="bbar" role="status" style="font-weight:700;color:var(--acc);margin-top:8px;overflow-wrap:anywhere"></div>
 <button class="b" id="bstop" hidden>остановить</button>
 <div class="row"><button class="b" id="bzip">скачать всё архивом</button></div>
-<details id="bset"><summary id="bsum" style="min-height:44px;padding-top:12px;cursor:pointer">Подключить канал</summary>
+</section>
+<section class="box" data-t="bot"><h2>Бот и канал</h2>
+<details id="bset" open><summary id="bsum" style="min-height:44px;padding-top:12px;cursor:pointer">Подключить канал</summary>
 <p>1. Открой @BotFather в Telegram, отправь /newbot и придумай имя. Он даст токен.<br>2. Добавь бота в админы своего канала. Из прав оставь только публикацию сообщений.<br>3. Вставь токен сюда и нажми «проверить». Канал бот найдёт сам, даже закрытый.</p>
 <label for="btok" class="dim">Токен бота:</label><input id="btok" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="123456789:AAE..." style="-webkit-text-security:disc">
 <label for="bch" class="dim">Канал (можно оставить пустым, найду сам):</label><input id="bch" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@channel">
@@ -119,7 +125,7 @@
 <div id="bcm" role="status" style="font-weight:700;overflow-wrap:anywhere"></div>
 <details id="bmv"><summary style="min-height:44px;padding-top:12px;cursor:pointer">Перенести на другое устройство</summary><p class="dim" id="bmvt"></p><label for="bpw" class="dim">Пароль:</label><input id="bpw" type="password" autocomplete="off"><input id="bln" readonly hidden aria-label="Ссылка для другого устройства"><div class="row"><button class="b" id="bmk"></button></div><div id="bmm" role="status" style="font-weight:700"></div></details>
 <p class="dim">Токен хранится только в этом браузере и уходит только в Telegram. Другие люди на сайте его не видят, у каждого свой бот и свой канал.</p></details></section>
-<section class="box" data-t="bul" id="bkbox"><h2>Корзина</h2>
+<section class="box" data-t="bk" id="bkbox"><h2>Корзина</h2>
 <p id="bkn" style="font-weight:700"></p>
 <p class="dim" id="bkh">Темы копятся в твоём закрытом канале-складе, их никто не видит. Потом одной кнопкой все сразу вылетают в основной канал.</p>
 <details id="bkset"><summary id="bksum" style="min-height:44px;padding-top:12px;cursor:pointer">Подключить склад</summary>
@@ -134,7 +140,7 @@
 <label for="bel" class="dim">Кнопка и ссылка под ним:</label><input id="beb" maxlength="40" autocomplete="off" aria-label="Надпись на кнопке"><input id="bel" type="url" autocomplete="off" spellcheck="false"></div></section>
 <section class="box" data-t="bul"><h2>Темы в пачке</h2><div id="blist"></div></section>
 
-<section class="box" data-t="bul" id="bpoll"><h2>Опрос в канал</h2>
+<section class="box" data-t="qz" id="bpoll"><h2>Опрос в канал</h2>
 <div class="row" id="qp"></div>
 <label for="qq" class="dim">Вопрос:</label><input id="qq" maxlength="300" autocomplete="off">
 <label for="qo" class="dim">Ответы, каждый с новой строки:</label><textarea id="qo" style="height:130px"></textarea>
