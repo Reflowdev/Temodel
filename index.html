@@ -109,9 +109,9 @@
 <button class="b" id="bstop" hidden>остановить</button>
 <div class="row"><button class="b" id="bzip">скачать всё архивом</button></div>
 <details id="bset"><summary style="min-height:44px;padding-top:12px;cursor:pointer">Подключить канал</summary>
-<p>1. Открой @BotFather в Telegram, отправь /newbot и придумай имя. Он даст токен.<br>2. Добавь бота в админы своего канала. Из прав оставь только публикацию сообщений.<br>3. Вставь токен и канал сюда и нажми «проверить».</p>
-<label for="btok" class="dim">Токен бота:</label><input id="btok" type="password" autocomplete="off" spellcheck="false" placeholder="123456:ABC...">
-<label for="bch" class="dim">Канал:</label><input id="bch" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@channel">
+<p>1. Открой @BotFather в Telegram, отправь /newbot и придумай имя. Он даст токен.<br>2. Добавь бота в админы своего канала. Из прав оставь только публикацию сообщений.<br>3. Вставь токен сюда и нажми «проверить». Канал бот найдёт сам, даже закрытый.</p>
+<label for="btok" class="dim">Токен бота:</label><input id="btok" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="123456789:AAE..." style="-webkit-text-security:disc">
+<label for="bch" class="dim">Канал (можно оставить пустым, найду сам):</label><input id="bch" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@channel">
 <div class="row"><button class="b" id="bchk">проверить</button><button class="b" id="bfor">забыть токен</button></div>
 <div id="bcm" role="status" style="font-weight:700;overflow-wrap:anywhere"></div>
 <p class="dim">Токен хранится только в этом браузере и уходит только в Telegram. Никому его не показывай: с ним можно писать от имени бота.</p></details></section>
