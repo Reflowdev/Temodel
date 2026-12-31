@@ -104,7 +104,9 @@
 <section class="box" data-t="bul" id="bpost"><h2>Отправить</h2>
 <div id="bcl"><p class="dim">Постить прямо в канал можно только с твоего сайта. Здесь доступен архив.</p></div>
 <div id="btg"><div class="row" id="bmode"></div><p class="dim" id="bmh" style="margin:6px 0 10px"></p><button class="b big" id="bgo" style="min-height:64px">запостить всё в канал</button>
+<button class="b big" id="bbk" style="min-height:56px;margin-top:8px">в корзину, на потом</button>
 <div class="row" style="margin-top:8px"><button class="b" id="btags" aria-pressed="true">хештеги</button><button class="b" id="bsil" aria-pressed="false">совсем без звука</button><button class="b" id="braws" aria-pressed="false">исходники без сжатия</button></div>
+<label for="bwm" class="dim">Знак на картинке темы (пусто, если не нужен):</label><input id="bwm" maxlength="33" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@channel">
 <h3>Исходники фото</h3><div class="row" id="bsrc"></div></div>
 <div id="bbar" role="status" style="font-weight:700;color:var(--acc);margin-top:8px;overflow-wrap:anywhere"></div>
 <button class="b" id="bstop" hidden>остановить</button>
@@ -117,7 +119,27 @@
 <div id="bcm" role="status" style="font-weight:700;overflow-wrap:anywhere"></div>
 <details id="bmv"><summary style="min-height:44px;padding-top:12px;cursor:pointer">Перенести на другое устройство</summary><p class="dim" id="bmvt"></p><label for="bpw" class="dim">Пароль:</label><input id="bpw" type="password" autocomplete="off"><input id="bln" readonly hidden aria-label="Ссылка для другого устройства"><div class="row"><button class="b" id="bmk"></button></div><div id="bmm" role="status" style="font-weight:700"></div></details>
 <p class="dim">Токен хранится только в этом браузере и уходит только в Telegram. Другие люди на сайте его не видят, у каждого свой бот и свой канал.</p></details></section>
+<section class="box" data-t="bul" id="bkbox"><h2>Корзина</h2>
+<p id="bkn" style="font-weight:700"></p>
+<p class="dim" id="bkh">Темы копятся в твоём закрытом канале-складе, их никто не видит. Потом одной кнопкой все сразу вылетают в основной канал.</p>
+<details id="bkset"><summary id="bksum" style="min-height:44px;padding-top:12px;cursor:pointer">Подключить склад</summary>
+<p>1. Создай в Telegram новый закрытый канал, например «Склад».<br>2. Добавь туда админом того же бота.<br>3. Нажми «найти склад».</p>
+<div class="row"><button class="b" id="bkf">найти склад</button></div><div class="row" id="bkl"></div></details>
+<div id="bkrel"><button class="b big" id="bkgo" style="min-height:64px">выложить всю корзину</button>
+<label for="bkt" class="dim" style="display:block;margin-top:10px">Или само, в нужное время:</label><input id="bkt" type="datetime-local">
+<div class="row"><button class="b" id="bktm">завести таймер</button><button class="b" id="bkx">забыть корзину</button></div></div>
+<div id="bkm" role="status" style="font-weight:700;color:var(--acc);overflow-wrap:anywhere"></div>
+<div class="row"><button class="b" id="bend" aria-pressed="false">сообщение в конце</button></div>
+<div id="bendw"><textarea id="bet" maxlength="900" aria-label="Текст сообщения в конце" style="height:90px"></textarea>
+<label for="bel" class="dim">Кнопка и ссылка под ним:</label><input id="beb" maxlength="40" autocomplete="off" aria-label="Надпись на кнопке"><input id="bel" type="url" autocomplete="off" spellcheck="false"></div></section>
 <section class="box" data-t="bul"><h2>Темы в пачке</h2><div id="blist"></div></section>
+
+<section class="box" data-t="bul" id="bpoll"><h2>Опрос в канал</h2>
+<div class="row" id="qp"></div>
+<label for="qq" class="dim">Вопрос:</label><input id="qq" maxlength="300" autocomplete="off">
+<label for="qo" class="dim">Ответы, каждый с новой строки:</label><textarea id="qo" style="height:130px"></textarea>
+<div class="row"><button class="b" id="qm" aria-pressed="false">можно несколько</button><button class="b" id="qgo">отправить опрос</button></div>
+<div id="qs" role="status" style="font-weight:700;color:var(--acc);overflow-wrap:anywhere"></div></section>
 
 <section class="box" data-t="pst"><h2>Пост для канала</h2>
 <div class="row" id="pk"></div>
